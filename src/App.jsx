@@ -1,47 +1,28 @@
-const Header = ({ course }) => {
-  return <h1>{course}</h1>
-}
-
-const Part =({ part }) => {
-  return <p>{part.name} {part.exercises}</p>
-}
-
-const Content = ({ parts }) => {
-  return (
-    <div>
-      <Part part={parts[0]} />
-      <Part part={parts[1]} />
-      <Part part={parts[2]} />
-    </div>
-  )
-}
-
-const Total =({ parts }) => {
-  return <p>Number  of exercises {parts[0].exercises + parts[1].exercises + parts[2].exercises}</p>
-}
-
+import { useState } from 'react'
 const App = () => {
-  const course = 'Half Stack application development'
-  const parts = [
-    
-  {
-    name: 'Fundamentals of React',
-    exercises: 10
-  },
-  {
-    name: 'Using props to pass data',
-    exercises: 7
-  },
-  {
-    name: 'State of a componet',
-    exercises: 14
-  }
-]
+  const [good, setGood] = useState(0)
+  const [neutral, SetNeutral] = useState(0)
+  const [bad, setBad] = useState(0)
+
+  const all = good + neutral + bad
+  const average = (good - bad) / all
+  const positive =(good / all) * 100
   return (
     <div>
-      <Header course={course} />
-      <Content parts={parts} />
-      <Total parts={parts} />
+      <h1>give feedback</h1>
+      <div style={{ display: 'flex', gap: '10px', justifyContent: 'center'}}>
+        <button onClick={() => setGood(good + 1)}>good</button>
+        <button onClick={() => SetNeutral(neutral + 1)}>neutral</button>
+        <button onClick={() => setBad (bad + 1)}>bad</button>
+      </div>
+
+      <h1>statistics</h1>
+      <p>good {good}</p>
+      <p>neutral {neutral}</p>
+      <p>bad {bad}</p>
+      <p>all {all}</p>
+      <p>average {average}</p>
+      <p>positive{positive} %</p>
     </div>
   )
 }
